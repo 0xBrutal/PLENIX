@@ -63,7 +63,7 @@ target: prerequisites
 - **Prerequisites:** Dependencies required by the target.
 - **Command:** The command executed to produce the target.
 
-## `Compiler`
+## Compiler
 
 Basic NASM command:
 
@@ -77,7 +77,7 @@ Explanation:
 - `-f bin`: Generates a raw binary file without an object-file format.
 - `-o main.bin`: Specifies the output filename.
 
-## `Virtual`
+## Virtual
 
 We used QEMU to emulate a computer with a floppy disk image:
 
@@ -88,7 +88,7 @@ qemu-system-i386 -fda main.bin
 - `qemu-system-i386`: Starts an emulated 32-bit x86 machine.
 - `-fda`: Attaches the specified file as a floppy disk image.
 
-## `Summary`
+## Summary
 
 By the end of Day 1, we:
 
@@ -103,4 +103,162 @@ By the end of Day 1, we:
 
 
 
-# Day 2 – Printing Hello World
+# Day 2 – Preparing Assembly
+
+## What We Did?
+
+We spent our whole good day learning some basic things which are essential for our journey of this.
+
+## What Did We Learn?
+
+Many of the basic commands such as :
+
+### Operations
+
+- Addition, `add`
+
+	```asm
+	add ax, bx
+	```
+
+	It addes bx to ax
+
+	[Similarly Subtraction, `sub`]
+
+- Multiplication, `mul`
+
+	```asm
+	mul cx
+	```
+	It multiplies ax to cx
+	See how we didn't provide ax as its the by defaut variable for this one 
+
+	Note: If this multiply overflows it will go to as `dx:ax`
+
+### Memory
+
+- `section .data`
+
+	We use this to init our custom variables into ram probably due to best practice.
+
+	Syntax for variables
+
+	```asm
+	name db 'Hello', 0
+	```
+
+	Here name is custom variable name,
+	db is flag for size
+	then value
+	here 0 is just for terminator for string `'\0'`
+
+	#### How do we access this variable?
+
+	For address we use `name`
+
+	For value we use `[name]`
+
+- Size Flags
+	- `db`: 8 bits
+	- `dw`: 16 bits
+	- `dd`: 32 bits
+
+	Note: 8 bits = 1 byte
+
+### Conditional Statements
+
+- Compare
+
+	```asm
+	cmp ax, bx
+	```
+
+	Note: these doesn't modify the `ax` or `bx` but changes `zf` and `cf` flags
+
+	`zf` tells if equal or not
+
+	`cf` tells if smaller or greater
+
+- Result of Compare
+
+	We use jump statements for result evaluation
+	
+	use short jumps
+
+	`je`: jump if equals
+
+	`ja`: jump if above (unsigned)
+	
+	`jb`: jump if below (unsigned)
+
+	`jg`: jump if greater (signed)
+	
+	`jl`: jump if smaller (signed)
+
+	`jz`: jump if zero 
+	
+	`jne`: jump if not equal
+
+	`jge`: jump if greater or equal
+
+	Note: Similarly any combiation
+
+### Loop `loop`
+
+	```asm
+	Test:
+		loop Test
+	```
+
+	It does what name suggests
+
+	Note: it decrements `cx`, And will loop untill `cx != 0`
+
+	So don't forget to set cx before hand its like for loops `i`
+
+### `si` Index
+
+	It is just a another registorer but coneviently used for indexes
+
+### Misc Tools
+
+- `lodsb`
+
+	It is short for
+
+	```asm
+	mov al, [si]
+	inc si
+	```
+
+### BIOS Functions
+
+Bios provides us with various functions one of which we learned today i.e write out on video memory
+
+- Output
+
+	```asm
+	mov ah, 0x0E		;Means load BIOS functions
+	int 0x10			;Means call print function out of many of its functions
+	```
+
+	here `int 0x10` prints the value of `al`
+
+- Input
+	```asm
+	mov ah, 0x00
+	int 0x16
+	```
+
+	here `int 0x16` reads the value in `al`
+
+## Summary
+- We learned various things that will help us in our progress.
+- I will update the above documentation as we learn more.
+
+# Day 3 – Printing Hello World
+
+We will implement our knowledge of `Day 2` to achieve toadays goal that is to print something on our OS.
+
+## Summary
+- We were able to achieve our goal with everything we learned
